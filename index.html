@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindCanvas 🎨</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="modal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeAuthModal()">&times;</button>
+      
+      <!-- Login Form -->
+      <div id="login-form" class="auth-form">
+        <h2>Welcome Back</h2>
+        <form onsubmit="handleLogin(event)">
+          <input type="email" placeholder="Email" required id="login-email" />
+          <input type="password" placeholder="Password" required id="login-password" />
+          <button type="submit" class="auth-btn">Login</button>
+        </form>
+        <p>Don't have an account? <button class="link-btn" onclick="toggleAuthForm()">Sign Up</button></p>
+        <div id="login-error" class="error-message"></div>
+      </div>
+
+      <!-- Signup Form -->
+      <div id="signup-form" class="auth-form" style="display: none;">
+        <h2>Join MindCanvas</h2>
+        <form onsubmit="handleSignup(event)">
+          <input type="text" placeholder="Username" required id="signup-username" />
+          <input type="email" placeholder="Email" required id="signup-email" />
+          <input type="password" placeholder="Password (min 6 chars)" required id="signup-password" />
+          <button type="submit" class="auth-btn">Sign Up</button>
+        </form>
+        <p>Already have an account? <button class="link-btn" onclick="toggleAuthForm()">Login</button></p>
+        <div id="signup-error" class="error-message"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Splash Screen -->
+  <div id="splash-screen">
+    <h1>🎨 MindCanvas</h1>
+    <p>Draw your mood. Feel your art.</p>
+    <button onclick="showAuthModal()">Start Drawing</button>
+  </div>
+
+  <!-- App Container -->
+  <div id="app-container" style="display: none;">
+    <!-- Header -->
+    <header class="app-header">
+      <h1>🧠 MindCanvas</h1>
+      <p>Express yourself through color, sound, and shape</p>
+    </header>
+
+    <!-- Mood Selection -->
+    <section class="mood-section">
+      <h2>Select Your Mood</h2>
+      <div class="mood-buttons">
+        <button onclick="setMood('happy')">😊 Happy</button>
+        <button onclick="setMood('sad')">😢 Sad</button>
+        <button onclick="setMood('angry')">😡 Angry</button>
+        <button onclick="setMood('calm')">😌 Calm</button>
+        <button onclick="setMood('random')">🎲 Random</button>
+      </div>
+    </section>
+
+    <!-- Toggle Features -->
+    <section class="toggle-panel">
+      <h3>✨ Features</h3>
+      <label><input type="checkbox" id="toggleGlow" checked> Brush Glow</label>
+      <label><input type="checkbox" id="toggleKaleido"> Kaleidoscope Mode</label>
+      <label><input type="checkbox" id="toggleBlend"> Auto Color Blend</label>
+      <label><input type="checkbox" id="toggleSound"> Sound FX</label>
+    </section>
+
+    <!-- Canvas Management -->
+    <section class="canvas-management">
+      <div class="user-info">
+        <span id="user-display">Loading...</span>
+        <button onclick="logout()" class="logout-btn">Logout</button>
+      </div>
+      <div class="canvas-buttons">
+        <button onclick="saveCanvas()" class="btn-primary">💾 Save Canvas</button>
+        <button onclick="toggleLoadModal()" class="btn-secondary">📂 Load Canvas</button>
+        <button onclick="clearCanvas()" class="btn-secondary">🗑️ Clear Canvas</button>
+      </div>
+    </section>
+
+    <!-- Load Canvas Modal -->
+    <div id="load-modal" class="modal" style="display: none;">
+      <div class="modal-content">
+        <button class="close-modal" onclick="toggleLoadModal()">&times;</button>
+        <h2>Load Previous Canvas</h2>
+        <div id="canvas-list">
+          <p>Loading canvases...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <section class="controls">
+      <label>🖌️ Size:
+        <input type="range" id="size" min="1" max="40" value="6" />
+      </label>
+      <label>🎨 Color:
+        <input type="color" id="colorPicker" />
+      </label>
+      <label>Brush Shape:
+        <select id="shapePicker">
+          <option value="round">Round</option>
+          <option value="square">Square</option>
+        </select>
+      </label>
+      <button onclick="setEraser()">🧼 Eraser</button>
+      <button onclick="undo()">↩️ Undo</button>
+      <button onclick="redo()">↪️ Redo</button>
+      <button onclick="downloadCanvas()">💾 Save</button>
+      <button onclick="replayDrawing()">▶️ Replay</button>
+    </section>
+
+    <!-- Journal -->
+    <section class="journal">
+      <h3>📝 Mood Journal</h3>
+      <textarea id="moodNote" placeholder="How are you feeling today?"></textarea>
+    </section>
+
+    <!-- Canvas Drawing Area -->
+    <section class="canvas-wrapper">
+      <canvas id="mindCanvas" width="900" height="500"></canvas>
+    </section>
+
+    <!-- Background Music -->
+    <audio id="drawSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_45c9c2e8e2.mp3?filename=marker-drawing-34284.mp3" crossorigin="anonymous"></audio>
+  </div>
+
+  <!-- Hidden Video Element (for drawing mood videos on canvas) -->
+  <video id="moodVideo" style="display: none;" muted loop playsinline></video>
+
+  <!-- JS File -->
+  <script src="script.js"></script>
+</body>
+</html>
+
+</html>
+
+
+
+
+
