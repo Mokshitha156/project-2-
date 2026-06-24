@@ -1,0 +1,768 @@
+:root {
+  color-scheme: dark;
+  background-color: #0b1220;
+  color: #eef2ff;
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body,
+html,
+#root {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: radial-gradient(circle at top left, #14213d 0%, #0b1220 40%, #02030a 100%);
+}
+
+.app-shell {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.app-header h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+
+.app-header p {
+  color: #89b4f8;
+  margin: 8px 0 0;
+}
+
+.header-user {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.app-card,
+.auth-card,
+.app-content {
+  background: rgba(10, 16, 34, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
+}
+
+.auth-switch {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.auth-switch button {
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: #eef2ff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.auth-switch .active {
+  background: #0f4c81;
+}
+
+.auth-form,
+.control-panel,
+.canvas-panel {
+  display: grid;
+  gap: 16px;
+}
+
+form {
+  display: grid;
+  gap: 16px;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #eef2ff;
+  padding: 14px 16px;
+  font-size: 1rem;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+button {
+  border: none;
+  border-radius: 14px;
+  padding: 14px 18px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #0f4c81;
+  color: #fff;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+button.secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #eef2ff;
+}
+
+button.danger {
+  background: #cf2020;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  background: #1473b5;
+}
+
+button.secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+button.danger:hover {
+  background: #d73b3b;
+}
+
+.message,
+.success {
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+.success {
+  color: #8ec07c;
+}
+
+.user-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.canvas-panel {
+  margin-top: 24px;
+}
+
+.drawing-canvas {
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #ffffff;
+  display: block;
+  touch-action: none;
+  margin: 0 auto;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.canvas-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.control-panel {
+  padding: 20px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.04);
+  position: relative;
+  z-index: 2;
+}
+
+.mood-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mood-buttons button {
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.3s ease;
+}
+
+.mood-buttons button:hover {
+  transform: translateY(-2px) scale(1.05);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.mood-buttons .active {
+  background: var(--mood-accent);
+  color: #000;
+  box-shadow: 0 0 20px var(--mood-glow);
+  transform: scale(1.1);
+}
+
+.mood-emoji {
+  font-size: 1.3em;
+}
+
+.mood-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.toggle-group {
+  display: grid;
+  gap: 10px;
+}
+
+.slider-group {
+  display: grid;
+  gap: 14px;
+}
+
+.action-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.canvas-panel {
+  padding: 20px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.04);
+  position: relative;
+  z-index: 2;
+}
+
+.canvas-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.mood-note {
+  display: grid;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.modal-content {
+  width: min(960px, 100%);
+  background: rgba(10, 16, 34, 0.98);
+  border-radius: 24px;
+  padding: 24px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.canvas-list {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.canvas-item {
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.03);
+  display: grid;
+  gap: 12px;
+}
+
+.canvas-item-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.auth-switch {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.auth-switch button {
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.auth-switch .active {
+  background: #0f4c81;
+}
+
+.auth-hint,
+.message,
+.success {
+  margin-top: 12px;
+}
+
+.success {
+  color: #8ec07c;
+}
+
+@media (max-width: 960px) {
+  .controls-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-shell {
+    padding: 16px;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-size: 0.95rem;
+  }
+}
+
+/* Mood-based Styling */
+.mood-happy {
+  --mood-accent: #ff8c42;
+  --mood-glow: rgba(255, 140, 66, 0.2);
+}
+
+.mood-sad {
+  --mood-accent: #4a90e2;
+  --mood-glow: rgba(74, 144, 226, 0.2);
+}
+
+.mood-angry {
+  --mood-accent: #d32f2f;
+  --mood-glow: rgba(211, 47, 47, 0.2);
+}
+
+.mood-calm {
+  --mood-accent: #2e7d32;
+  --mood-glow: rgba(46, 125, 50, 0.2);
+}
+
+.mood-random {
+  --mood-accent: #9c27b0;
+  --mood-glow: rgba(156, 39, 176, 0.2);
+}
+
+.app-content {
+  transition: box-shadow 0.3s ease;
+}
+
+.app-content[class*="mood-"] {
+  box-shadow: 0 0 40px var(--mood-glow), 0 24px 80px rgba(0, 0, 0, 0.25);
+}
+
+@keyframes mood-pulse {
+  0% {
+    box-shadow: 0 0 20px var(--mood-glow), 0 24px 80px rgba(0, 0, 0, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 60px var(--mood-glow), 0 24px 80px rgba(0, 0, 0, 0.35);
+  }
+  100% {
+    box-shadow: 0 0 20px var(--mood-glow), 0 24px 80px rgba(0, 0, 0, 0.25);
+  }
+}
+
+.mood-activated-happy,
+.mood-activated-sad,
+.mood-activated-angry,
+.mood-activated-calm,
+.mood-activated-random {
+  animation: mood-pulse 0.6s ease-out;
+}
+
+.mood-happy .control-panel {
+  background: rgba(255, 140, 66, 0.08);
+}
+
+.mood-sad .control-panel {
+  background: rgba(74, 144, 226, 0.08);
+}
+
+.mood-angry .control-panel {
+  background: rgba(211, 47, 47, 0.08);
+}
+
+.mood-calm .control-panel {
+  background: rgba(46, 125, 50, 0.08);
+}
+
+.mood-random .control-panel {
+  background: rgba(156, 39, 176, 0.08);
+}
+
+/* Mood Quotes */
+.mood-quote {
+  margin: 16px 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border-left: 4px solid var(--mood-accent);
+  font-size: 0.95rem;
+  font-style: italic;
+  color: #eef2ff;
+  text-align: center;
+  animation: fade-in 0.6s ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Background Animations */
+@keyframes float-up {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) scale(0.5);
+    opacity: 0;
+  }
+}
+
+@keyframes wave {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes rain-drop {
+  0% {
+    transform: translateY(-100px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.app-content.mood-happy {
+  background: linear-gradient(135deg, #FFD93D, #FF8400);
+  position: relative;
+  overflow: hidden;
+}
+
+.app-content.mood-happy::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -10%;
+  width: 200px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  animation: float-up 3s ease-in-out infinite;
+}
+
+.app-content.mood-happy::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  right: 5%;
+  width: 150px;
+  height: 150px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  animation: float-up 4s ease-in-out 1s infinite;
+}
+
+.app-content.mood-calm {
+  background: linear-gradient(135deg, #89CFF0, #6EE7B7);
+  animation: wave 3s ease-in-out infinite;
+}
+
+.app-content.mood-angry {
+  background: linear-gradient(135deg, #d32f2f, #c62828);
+  animation: shake 0.1s infinite;
+}
+
+.app-content.mood-sad {
+  background: linear-gradient(135deg, #607D8B, #455A64);
+  position: relative;
+}
+
+.app-content.mood-sad::before,
+.app-content.mood-sad::after {
+  content: '';
+  position: absolute;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  animation: rain-drop linear infinite;
+}
+
+.app-content.mood-sad::before {
+  width: 3px;
+  height: 3px;
+  left: 20%;
+  animation-duration: 2s;
+}
+
+.app-content.mood-sad::after {
+  width: 2px;
+  height: 2px;
+  left: 50%;
+  animation-duration: 2.5s;
+  animation-delay: 0.5s;
+}
+
+.app-content.mood-random {
+  background: linear-gradient(135deg, #9c27b0, #667EEA);
+  animation: sparkle 2s ease-in-out infinite;
+}
+.app-content {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* =========================
+   MOOD ANIMATION LAYER
+========================= */
+
+.mood-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.controls-grid,
+.canvas-panel,
+.control-panel {
+  position: relative;
+  z-index: 10;
+}
+
+/* =========================
+   HAPPY - CONFETTI
+========================= */
+
+/* HAPPY BALLOONS */
+
+.confetti span {
+  position: absolute;
+  width: 30px;
+  height: 40px;
+  border-radius: 50%;
+  background: red;
+
+  animation: balloonFloat 8s linear infinite;
+}
+
+.confetti span:nth-child(3n) {
+  background: #ff4d4d;
+}
+
+.confetti span:nth-child(3n+1) {
+  background: #4da6ff;
+}
+
+.confetti span:nth-child(3n+2) {
+  background: #ffd633;
+}
+
+.confetti span::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 25px;
+  background: rgba(255,255,255,0.7);
+  top: 40px;
+  left: 14px;
+}
+
+@keyframes balloonFloat {
+  0% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-150px);
+    opacity: 0;
+  }
+}
+
+/* =========================
+   CALM - GLOWING CIRCLES
+========================= */
+
+.waves {
+  background:
+    radial-gradient(circle at 25% 25%, rgba(255,255,255,0.15), transparent 35%),
+    radial-gradient(circle at 75% 75%, rgba(255,255,255,0.15), transparent 35%);
+}
+
+/* =========================
+   SAD - RAIN
+========================= */
+
+.rain span {
+  position: absolute;
+  width: 2px;
+  height: 20px;
+  background: rgba(255,255,255,0.5);
+  animation: rainDrop 1.2s linear infinite;
+}
+
+@keyframes rainDrop {
+  0% {
+    top: -30px;
+  }
+
+  100% {
+    top: 110%;
+  }
+}
+
+/* =========================
+   MOTIVATED - PARTICLES
+========================= */
+
+.particles span {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: white;
+  border-radius: 50%;
+  animation: floatParticle 4s linear infinite;
+}
+
+@keyframes floatParticle {
+  0% {
+    top: 110%;
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    top: -20px;
+    opacity: 0;
+  }
+}
+
+/* =========================
+   RANDOM - SPARKLES
+========================= */
+
+.sparkle span {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  animation: sparkleEffect 2.5s infinite;
+}
+
+@keyframes sparkleEffect {
+  0%, 100% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}

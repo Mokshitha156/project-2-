@@ -65,10 +65,26 @@ project/
 - **CORS** - Cross-origin resource sharing
 
 ### Frontend
+- **React** - Modern single-page application
+- **Vite** - Fast build and development tooling
 - **HTML5 Canvas API** - Drawing functionality
-- **Vanilla JavaScript** - No framework dependencies
 - **Fetch API** - HTTP requests to backend
 - **LocalStorage** - Client-side token storage
+
+## React Client Setup
+From the project root:
+
+```bash
+npm install --prefix client
+npm run client:dev
+```
+
+To build the client for production:
+
+```bash
+npm run client:build
+npm start
+```
 
 ## Installation & Setup
 
