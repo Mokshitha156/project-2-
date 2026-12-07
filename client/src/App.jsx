@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
-const API_BASE_URL = "";
+const API_BASE_URL = "/api";
 const AUTO_SAVE_INTERVAL = 30000;
 const DEFAULT_CANVAS_WIDTH = 900;
 const DEFAULT_CANVAS_HEIGHT = 500;
