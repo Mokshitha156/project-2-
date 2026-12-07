@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = "";
 const AUTO_SAVE_INTERVAL = 30000;
 const DEFAULT_CANVAS_WIDTH = 900;
 const DEFAULT_CANVAS_HEIGHT = 500;
 
 const MOOD_PRESETS = {
- happy: '#ff8c42',
+  happy: '#ff8c42',
   sad: '#4a90e2',
   angry: '#d32f2f',
   calm: '#2e7d32',
@@ -44,11 +44,11 @@ const MOOD_THEMES = {
     animation: 'rain',
   },
   motivated: {
-  gradient: 'linear-gradient(135deg,#667EEA,#764BA2)',
-  accent: '#764BA2',
-  glow: 'rgba(118,75,162,.3)',
-  quote: '🚀 Small progress is still progress.',
-  animation: 'particles',
+    gradient: 'linear-gradient(135deg,#667EEA,#764BA2)',
+    accent: '#764BA2',
+    glow: 'rgba(118,75,162,.3)',
+    quote: '🚀 Small progress is still progress.',
+    animation: 'particles',
   },
   random: {
     gradient: 'linear-gradient(135deg, #9c27b0, #667EEA)',
@@ -410,7 +410,7 @@ function App() {
 
     if (toggleSound && soundRef.current) {
       soundRef.current.currentTime = 0;
-      soundRef.current.play().catch(() => {});
+      soundRef.current.play().catch(() => { });
     }
 
     ctx.lineWidth = brushSize;
@@ -593,15 +593,14 @@ function App() {
         </main>
       ) : (
         <main
-  className={`app-content mood-${currentMood}${
-    moodEffect ? ` mood-activated-${moodEffect}` : ''
-  }`}
-  style={{
-    background: MOOD_THEMES[currentMood].gradient,
-    transition: 'all 1s ease',
-  }}
->
-        <MoodAnimation mood={currentMood} />
+          className={`app-content mood-${currentMood}${moodEffect ? ` mood-activated-${moodEffect}` : ''
+            }`}
+          style={{
+            background: MOOD_THEMES[currentMood].gradient,
+            transition: 'all 1s ease',
+          }}
+        >
+          <MoodAnimation mood={currentMood} />
           <section className="controls-grid">
             <div className="control-panel">
               <h2>🎨 Mood & Brush</h2>

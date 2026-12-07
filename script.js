@@ -1,7 +1,7 @@
 // =====================
 // API Configuration
 // =====================
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = "";
 
 // =====================
 // State Management
@@ -330,159 +330,159 @@ function setMood(mood) {
     moodMusic.src = moodAudio[mood];
     moodMusic.volume = 0.5; // Set volume to 50%
     const playPromise = moodMusic.play();
-  document.getElementById("user-display").textContent = `${currentUser.username}`;
-  
-  // Start auto-save
-  if (autoSaveInterval) clearInterval(autoSaveInterval);
-  autoSaveInterval = setInterval(autoSaveCanvas, AUTO_SAVE_INTERVAL);
-  
-  // Load previous auto-saved canvas
-  loadAutoSavedCanvas();
-}
+    document.getElementById("user-display").textContent = `${currentUser.username}`;
 
-async function loadAutoSavedCanvas() {
-  if (!authToken) return;
+    // Start auto-save
+    if (autoSaveInterval) clearInterval(autoSaveInterval);
+    autoSaveInterval = setInterval(autoSaveCanvas, AUTO_SAVE_INTERVAL);
 
-  try {
-    const response = await fetch(`${API_BASE_URL}/canvas/autosave`, {
-      headers: { 'Authorization': `Bearer ${authToken}` },
-    });
+    // Load previous auto-saved canvas
+    loadAutoSavedCanvas();
+  }
 
-    const data = await response.json();
-    if (data.canvas) {
-      const shouldLoad = confirm('You have an auto-saved canvas. Load it?');
-      if (shouldLoad) {
-        const img = new Image();
-        img.onload = () => {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          ctx.drawImage(img, 0, 0);
-        };
-        img.src = data.canvas.imageData;
+  async function loadAutoSavedCanvas() {
+    if (!authToken) return;
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/canvas/autosave`, {
+        headers: { 'Authorization': `Bearer ${authToken}` },
+      });
+
+      const data = await response.json();
+      if (data.canvas) {
+        const shouldLoad = confirm('You have an auto-saved canvas. Load it?');
+        if (shouldLoad) {
+          const img = new Image();
+          img.onload = () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0);
+          };
+          img.src = data.canvas.imageData;
+        }
       }
+    } catch (error) {
+      console.error('Error loading auto-saved canvas:', error);
     }
-  } catch (error) {
-    console.error('Error loading auto-saved canvas:', error);
-  }
-}
-
-function clearCanvas() {
-  if (confirm('Clear the entire canvas?')) {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    strokeHistory = [];
-    redoStack = [];
-  }
-}
-
-// Start Drawing
-canvas.addEventListener("mousedown", (e) => {
-  isDrawing = true;
-  [lastX, lastY] = [e.offsetX, e.offsetY];
-  strokeHistory.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
-  drawingPath = [];
-});
-
-canvas.addEventListener("mousemove", (e) => {
-  if (!isDrawing) return;
-
-  if (document.getElementById("toggleSound").checked) {
-    drawSound.currentTime = 0;
-    drawSound.play();
   }
 
-  brushSize = sizeSlider.value;
-  brushShape = shapePicker.value;
-  kaleidoMode = document.getElementById("toggleKaleido").checked;
-  blendMode = document.getElementById("toggleBlend").checked;
-
-  ctx.lineWidth = brushSize;
-  ctx.lineJoin = "round";
-  ctx.lineCap = brushShape;
-  ctx.strokeStyle = blendMode ? randomColor() : currentColor;
-
-  if (document.getElementById("toggleGlow").checked) {
-    ctx.shadowBlur = 10;
-    ctx.shadowColor = ctx.strokeStyle;
-  } else {
-    ctx.shadowBlur = 0;
+  function clearCanvas() {
+    if (confirm('Clear the entire canvas?')) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      strokeHistory = [];
+      redoStack = [];
+    }
   }
 
-  drawStroke(e.offsetX, e.offsetY);
-  drawingPath.push([e.offsetX, e.offsetY]);
-});
-
-canvas.addEventListener("mouseup", () => {
-  isDrawing = false;
-});
-
-canvas.addEventListener("mouseout", () => {
-  isDrawing = false;
-});
-
-function drawStroke(x, y) {
-  ctx.beginPath();
-  ctx.moveTo(lastX, lastY);
-  ctx.lineTo(x, y);
-  ctx.stroke();
-  if (kaleidoMode) {
-    const cx = canvas.width / 2;
-    const cy = canvas.height / 2;
-    const dx = x - cx;
-    const dy = y - cy;
-    ctx.moveTo(cx - dx, cy - dy);
-    ctx.lineTo(cx - lastX + cx, cy - lastY + cy);
-    ctx.stroke();
-  }
-  [lastX, lastY] = [x, y];
-}
-
-function randomColor() {
-  return `hsl(${Math.floor(Math.random() * 360)}, 100%, 50%)`;
-}
-
-function setEraser() {
-  currentColor = "#ffffff";
-}
-
-function undo() {
-  if (strokeHistory.length > 0) {
-    redoStack.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
-    const last = strokeHistory.pop();
-    ctx.putImageData(last, 0, 0);
-  }
-}
-
-function redo() {
-  if (redoStack.length > 0) {
+  // Start Drawing
+  canvas.addEventListener("mousedown", (e) => {
+    isDrawing = true;
+    [lastX, lastY] = [e.offsetX, e.offsetY];
     strokeHistory.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
-    const redoImg = redoStack.pop();
-    ctx.putImageData(redoImg, 0, 0);
-  }
-}
+    drawingPath = [];
+  });
 
-function downloadCanvas() {
-  const link = document.createElement("a");
-  const moodNote = document.getElementById("moodNote").value;
-  const time = new Date().toISOString().slice(0, 19).replace(/:/g, "-");
-  link.download = `MindCanvas-${time}.png`;
-  link.href = canvas.toDataURL("image/png");
-  link.click();
-}
+  canvas.addEventListener("mousemove", (e) => {
+    if (!isDrawing) return;
 
-function replayDrawing() {
-  let i = 0;
-  const interval = setInterval(() => {
-    if (i >= drawingPath.length - 1) {
-      clearInterval(interval);
-      return;
+    if (document.getElementById("toggleSound").checked) {
+      drawSound.currentTime = 0;
+      drawSound.play();
     }
-    const [x, y] = drawingPath[i];
+
+    brushSize = sizeSlider.value;
+    brushShape = shapePicker.value;
+    kaleidoMode = document.getElementById("toggleKaleido").checked;
+    blendMode = document.getElementById("toggleBlend").checked;
+
+    ctx.lineWidth = brushSize;
+    ctx.lineJoin = "round";
+    ctx.lineCap = brushShape;
+    ctx.strokeStyle = blendMode ? randomColor() : currentColor;
+
+    if (document.getElementById("toggleGlow").checked) {
+      ctx.shadowBlur = 10;
+      ctx.shadowColor = ctx.strokeStyle;
+    } else {
+      ctx.shadowBlur = 0;
+    }
+
+    drawStroke(e.offsetX, e.offsetY);
+    drawingPath.push([e.offsetX, e.offsetY]);
+  });
+
+  canvas.addEventListener("mouseup", () => {
+    isDrawing = false;
+  });
+
+  canvas.addEventListener("mouseout", () => {
+    isDrawing = false;
+  });
+
+  function drawStroke(x, y) {
     ctx.beginPath();
     ctx.moveTo(lastX, lastY);
     ctx.lineTo(x, y);
     ctx.stroke();
+    if (kaleidoMode) {
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const dx = x - cx;
+      const dy = y - cy;
+      ctx.moveTo(cx - dx, cy - dy);
+      ctx.lineTo(cx - lastX + cx, cy - lastY + cy);
+      ctx.stroke();
+    }
     [lastX, lastY] = [x, y];
-    i++;
-  }, 20);
-}
+  }
+
+  function randomColor() {
+    return `hsl(${Math.floor(Math.random() * 360)}, 100%, 50%)`;
+  }
+
+  function setEraser() {
+    currentColor = "#ffffff";
+  }
+
+  function undo() {
+    if (strokeHistory.length > 0) {
+      redoStack.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+      const last = strokeHistory.pop();
+      ctx.putImageData(last, 0, 0);
+    }
+  }
+
+  function redo() {
+    if (redoStack.length > 0) {
+      strokeHistory.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+      const redoImg = redoStack.pop();
+      ctx.putImageData(redoImg, 0, 0);
+    }
+  }
+
+  function downloadCanvas() {
+    const link = document.createElement("a");
+    const moodNote = document.getElementById("moodNote").value;
+    const time = new Date().toISOString().slice(0, 19).replace(/:/g, "-");
+    link.download = `MindCanvas-${time}.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  }
+
+  function replayDrawing() {
+    let i = 0;
+    const interval = setInterval(() => {
+      if (i >= drawingPath.length - 1) {
+        clearInterval(interval);
+        return;
+      }
+      const [x, y] = drawingPath[i];
+      ctx.beginPath();
+      ctx.moveTo(lastX, lastY);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+      [lastX, lastY] = [x, y];
+      i++;
+    }, 20);
+  }
 
 }
